@@ -1,0 +1,177 @@
+:root {
+  --edu-surface: #fff;
+  --edu-ink: #12254b;
+  --edu-muted: #526580;
+  --edu-border: #e0e8f7;
+  --edu-accent: #345cde;
+  --edu-soft: #ebf4ff;
+  --edu-shadow: 0 6px 20px rgba(42, 77, 150, .07);
+  --edu-gradient: linear-gradient(110deg, #345cde, #4654e9 55%, #6550e9);
+  --edu-ai: #6550f4;
+  --edu-teacher: #087a79;
+  --edu-background: #f5f8ff;
+  --edu-success: #137360;
+  --edu-warning: #925500;
+  --edu-danger: #b42318;
+  --edu-radius-sm: 10px;
+  --edu-radius-md: 16px;
+  --edu-radius-lg: 20px;
+  --edu-transition: 160ms cubic-bezier(.2, .8, .2, 1);
+  --edu-focus-ring: 0 0 0 3px rgba(52, 92, 222, .22);
+  --el-color-primary: #345cde;
+  --el-color-primary-light-3: #577aee;
+  --el-color-primary-light-5: #90a9fb;
+  --el-color-primary-light-7: #bdcefe;
+  --el-color-primary-light-8: #dae5ff;
+  --el-color-primary-light-9: var(--edu-soft);
+  --el-color-primary-dark-2: #2446be;
+  --el-color-danger: #b42318;
+  --el-color-error: #b42318;
+  --el-color-success: var(--edu-success);
+  --el-color-warning: var(--edu-warning);
+  --el-text-color-primary: #12254b;
+  --el-text-color-regular: #3d5275;
+  --el-text-color-secondary: var(--edu-muted);
+  --el-border-color: #ced7e7;
+  --el-border-color-light: var(--edu-border);
+  --el-border-color-lighter: #e8edf5;
+  --el-fill-color-light: #f5f8fe;
+  --el-border-radius-base: var(--edu-radius-sm);
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--edu-ink);
+  background: var(--edu-background);
+}
+
+/* 教师工作台统一青绿主题体系 */
+[data-role="teacher"] {
+  --edu-accent: #087a79;
+  --edu-soft: #e6f6f3;
+  --edu-gradient: linear-gradient(110deg, #087a79, #0e9488 55%, #14a395);
+  --edu-focus-ring: 0 0 0 3px rgba(8, 122, 121, .22);
+  --el-color-primary: #087a79;
+  --el-color-primary-light-3: #2a9b99;
+  --el-color-primary-light-5: #64b8b6;
+  --el-color-primary-light-7: #9fd5d4;
+  --el-color-primary-light-8: #bfe4e3;
+  --el-color-primary-light-9: #e6f6f3;
+  --el-color-primary-dark-2: #066160;
+}
+
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--edu-background); }
+button, input, textarea, select { font: inherit; }
+
+/* 统一原生单选下拉框外观（保持与 Element Plus 输入框同高居中，避免部分 WebView 双箭头，并兼容自动化 selectOption） */
+:where(select:not([multiple])) {
+  box-sizing: border-box;
+  height: 44px;
+  min-height: 44px;
+  line-height: 42px;
+  padding: 0 12px;
+  vertical-align: middle;
+  align-items: center;
+  border: 1px solid var(--el-border-color);
+  border-radius: var(--edu-radius-sm);
+  background-color: var(--edu-surface);
+  color: var(--edu-ink);
+  cursor: pointer;
+  transition: border-color var(--edu-transition), box-shadow var(--edu-transition), background-color var(--edu-transition);
+}
+a { color: var(--edu-accent); }
+.el-dropdown-menu { background: var(--edu-surface) !important; }
+:where(select:not([multiple])):hover:not(:disabled) {
+  border-color: var(--edu-accent);
+  background-color: #fafcff;
+}
+:where(select:not([multiple])):focus-visible {
+  outline: none;
+  border-color: var(--edu-accent);
+  box-shadow: var(--edu-focus-ring);
+}
+:where(select:not([multiple])):disabled {
+  background-color: #f3f5f8;
+  color: var(--edu-muted);
+  cursor: not-allowed;
+}
+
+/* 统一轻量动作链接样式，替代浏览器默认蓝色下划线裸链接 */
+.edu-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--edu-border);
+  border-radius: var(--edu-radius-sm);
+  background: var(--edu-surface);
+  color: var(--edu-accent);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--edu-transition), border-color var(--edu-transition), transform 120ms ease;
+}
+.edu-link-pill:hover {
+  background: var(--edu-soft);
+  border-color: var(--edu-accent);
+}
+.edu-link-pill:active {
+  transform: scale(.98);
+}
+
+.el-card { --el-card-border-radius: var(--edu-radius-md); --el-card-border-color: var(--edu-border); }
+.el-card.is-always-shadow { box-shadow: var(--edu-shadow); }
+.el-card__header { font-weight: 650; }
+.el-page-header__content { font-weight: 700; }
+.el-button {
+  font-weight: 550;
+  transition: transform 120ms ease, filter 150ms ease, background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.el-button:not(.is-disabled):active { transform: scale(.98); }
+/* The table stylesheet can arrive after the global theme with the route. */
+:root .el-table { --el-table-header-bg-color: #f5f8fe; --el-table-header-text-color: #455372; }
+.el-drawer__header { color: var(--edu-ink); margin-bottom: 0; padding: 16px 20px; }
+.el-drawer__title { font-weight: 650; padding-left: 4px; }
+.el-drawer__close-btn { min-width: 44px; min-height: 44px; }
+.el-dropdown-menu__item { min-height: 44px; overflow-wrap: anywhere; }
+
+/* 标签配色：替换 Element Plus 默认低对比度浅色标签（原约 2:1，现 >5:1） */
+.el-tag { font-weight: 550; }
+.el-tag.el-tag--success { --el-tag-bg-color: #e4fbf6; --el-tag-border-color: #a8dcd2; --el-tag-text-color: #137360; --el-tag-hover-color: #0f5f53; }
+.el-tag.el-tag--warning { --el-tag-bg-color: #fff4e1; --el-tag-border-color: #ecc98f; --el-tag-text-color: #8a5200; --el-tag-hover-color: #744500; }
+.el-tag.el-tag--danger { --el-tag-bg-color: #fff1ec; --el-tag-border-color: #efc1b8; --el-tag-text-color: #b42318; --el-tag-hover-color: #971c13; }
+.el-tag.el-tag--info { --el-tag-bg-color: #eef2f8; --el-tag-border-color: #d3dcea; --el-tag-text-color: #4b5b76; --el-tag-hover-color: #3d4b63; }
+
+/* 主按钮渐变只在可用状态生效；禁用态保持明显不可点击 */
+.el-button--primary:not(.is-plain):not(.is-text):not(.is-link):not(.is-disabled) { background: var(--edu-gradient); border-color: transparent; }
+.el-button--primary:not(.is-plain):not(.is-text):not(.is-link):not(.is-disabled):hover { filter: brightness(.94); }
+.el-button--primary.is-disabled,
+.el-button--primary.is-disabled:hover,
+.el-button--primary.is-disabled:focus { background: #c5d0e6; border-color: transparent; color: #fff; opacity: 1; filter: none; cursor: not-allowed; }
+
+/* 键盘焦点：原生控件单一外环；Element Plus 外层容器统一内描边 + 外环，内层输入不再出现矩形描边 */
+:where(a, button, input, textarea, select, [tabindex], summary):focus-visible {
+  outline: 2px solid var(--edu-accent);
+  outline-offset: 2px;
+}
+.el-input__inner:focus-visible,
+.el-select__input:focus-visible,
+.el-textarea__inner:focus-visible,
+.el-input__wrapper input:focus-visible,
+.el-select__wrapper input:focus-visible {
+  outline: none;
+}
+.el-input__wrapper:focus-within,
+.el-select__wrapper:focus-within {
+  box-shadow: 0 0 0 1px var(--edu-accent) inset, var(--edu-focus-ring);
+}
+/* 错误态优先于普通焦点环，颜色与文字提示统一使用 --edu-danger */
+.el-form-item.is-error .el-input__wrapper:focus-within,
+.el-form-item.is-error .el-select__wrapper:focus-within {
+  box-shadow: 0 0 0 1px var(--el-color-danger) inset, 0 0 0 3px rgba(180, 35, 24, .18);
+}
+.el-form-item__error { color: var(--edu-danger); }
+.el-textarea__inner:focus { box-shadow: 0 0 0 1px var(--edu-accent) inset, var(--edu-focus-ring); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

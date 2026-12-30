@@ -1,0 +1,66 @@
+name: edumesh
+
+services:
+
+  # ── PostgreSQL 主数据库（对外 5433，本机 5432 已占用）──
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:15-alpine}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-eduagent}
+      POSTGRES_USER: ${DB_USER:?Set DB_USER in .env.local}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.local}
+      PGTZ: Asia/Shanghai
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # 容器首次启动时自动执行数据库初始化脚本
+      - ./scripts/init_db.sql:/docker-entrypoint-initdb.d/01_init_db.sql:ro
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:?Set DB_USER in .env.local} -d ${DB_NAME:-eduagent}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  milvus:
+    image: ${MILVUS_IMAGE:-milvusdb/milvus:v2.4.0}
+    restart: unless-stopped
+    command: ["milvus", "run", "standalone"]
+    environment:
+      DEPLOY_MODE: STANDALONE
+      ETCD_USE_EMBED: "true"
+      ETCD_DATA_DIR: /var/lib/milvus/etcd
+      ETCD_CONFIG_PATH: /milvus/configs/embedEtcd.yaml
+      COMMON_STORAGETYPE: local
+    volumes:
+      - milvus_data:/var/lib/milvus
+      - ./deploy/milvus-etcd.yml:/milvus/configs/embedEtcd.yaml:ro
+    ports:
+      - "127.0.0.1:19531:19530"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  # ── Attu（Milvus 可视化管理界面，对外 30000）──
+  attu:
+    image: zilliz/attu:v2.4.12
+    restart: unless-stopped
+    environment:
+      # Attu 在 Docker 内部访问 Milvus，必须使用服务名 milvus:19530，不能写 localhost:19531
+      MILVUS_URL: milvus:19530
+      SERVER_PORT: "3000"
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:30000:3000"
+    depends_on:
+      milvus:
+        condition: service_healthy
+
+# ── 数据卷（持久化，重启容器数据不丢失）──
+volumes:
+  postgres_data:
+  milvus_data:

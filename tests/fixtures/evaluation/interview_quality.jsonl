@@ -1,0 +1,5 @@
+{"stages": ["warmup", "tech_base", "project", "closing", "finished"], "expected_stages": ["warmup", "tech_base", "project", "closing", "finished"], "report": {"overall_score": 82, "improvements": ["补充并发压测指标"]}}
+{"stages": ["warmup", "tech_base", "project", "closing", "finished"], "expected_stages": ["warmup", "tech_base", "project", "closing", "finished"], "report": {"overall_score": 76, "improvements": ["细化缓存穿透方案"]}}
+{"stages": ["warmup", "tech_base", "project", "closing", "finished"], "expected_stages": ["warmup", "tech_base", "project", "closing", "finished"], "report": {"overall_score": 88, "improvements": ["量化检索召回率提升"]}}
+{"stages": ["warmup", "tech_base", "project", "closing", "finished"], "expected_stages": ["warmup", "tech_base", "project", "closing", "finished"], "report": {"overall_score": 71, "improvements": ["说明数据库索引最左前缀原理"]}}
+{"stages": ["warmup", "tech_base", "project", "closing", "finished"], "expected_stages": ["warmup", "tech_base", "project", "closing", "finished"], "report": {"overall_score": 85, "improvements": ["补充失败重试与幂等边界"]}}
